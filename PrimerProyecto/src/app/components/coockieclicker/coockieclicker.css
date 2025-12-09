@@ -1,0 +1,134 @@
+:host {
+  /* Establecer la base del tamaño de fuente, 1rem = 16px por defecto */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.game-wrapper {
+  display: flex;
+  height: 100vh; /* Ocupa el 100% de la altura de la ventana */
+  overflow: hidden;
+}
+
+/* --- Izquierda (Sección de la Galleta) --- */
+.cookie-section {
+  flex: 1; /* Ocupa todo el espacio restante */
+  background-color: #2b303b;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-right: 0.3125rem solid #1e222b; /* 5px convertido a rem */
+  user-select: none;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 5vh; /* Usamos viewport height para el margen */
+}
+
+.big-cookie {
+  font-size: 12rem; /* El tamaño de la galleta es relativo al root font-size */
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.05s;
+  outline: none;
+}
+
+.big-cookie:active {
+  transform: scale(0.95);
+}
+
+/* --- Derecha (Tienda) --- */
+.store-section {
+  /* Usamos un ancho relativo. Por ejemplo, 25% del ancho total en escritorio, pero aseguramos un mínimo para la visualización */
+  width: 25%; 
+  min-width: 20rem; /* Ancho mínimo equivalente a ~320px */
+  background-color: #f4f4f4;
+  overflow-y: auto;
+  padding: 1.25rem; /* 20px convertido a rem */
+}
+
+.building-card {
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 0.0625rem solid #ddd; /* 1px convertido a rem */
+  padding: 0.9375rem; /* 15px convertido a rem */
+  margin-bottom: 0.625rem; /* 10px convertido a rem */
+  border-radius: 0.5rem; /* 8px convertido a rem */
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 0.125rem 0.3125rem rgba(0,0,0,0.05);
+}
+
+.building-card:hover {
+  transform: translateY(-0.125rem); /* 2px convertido a rem */
+  box-shadow: 0 0.3125rem 0.9375rem rgba(0,0,0,0.1);
+  border-color: #4CAF50;
+}
+
+/* Estado deshabilitado */
+.building-card.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  filter: grayscale(1); 
+  pointer-events: none;
+}
+
+.icon {
+  font-size: 2rem;
+  margin-right: 0.9375rem; /* 15px convertido a rem */
+}
+
+.details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.name { font-weight: bold; font-size: 1.1rem; }
+.cost { color: #d35400; font-weight: bold; }
+.production { font-size: 0.8rem; color: #7f8c8d; }
+
+.count {
+  font-size: 2rem;
+  font-weight: bold;
+  opacity: 0.2;
+}
+
+
+/* ------------------------------------------------------------------ */
+/* 📱 REGLAS RESPONSIVAS (Para pantallas pequeñas) */
+/* ------------------------------------------------------------------ */
+@media (max-width: 48rem) { /* 768px convertido a rem */
+  .game-wrapper {
+    flex-direction: column;
+    height: auto; 
+    min-height: 100vh;
+  }
+
+  /* 2. La sección de la galleta (parte superior) */
+  .cookie-section {
+    padding: 2vh 0; /* Padding relativo a la altura de la ventana */
+    border-right: none;
+    border-bottom: 0.3125rem solid #1e222b;
+  }
+
+  .header {
+    margin-bottom: 3vh; 
+  }
+
+  /* Reducimos el tamaño de la galleta para móviles */
+  .big-cookie {
+    font-size: 6rem; 
+  }
+
+  /* 3. La Tienda (parte inferior) */
+  .store-section {
+    width: 100%; /* Ocupa el 100% del ancho */
+    min-width: 0; /* Ya no necesitamos un mínimo fijo */
+    padding: 0.9375rem; /* 15px convertido a rem */
+  }
+}

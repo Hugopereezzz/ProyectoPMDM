@@ -1,0 +1,46 @@
+
+.eternal-spiral {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  position: relative;
+  
+  background: conic-gradient(
+    from 90deg at 50% 50%,
+    #ff6b6b 0deg,
+    #ffe66d 45deg,
+    #4ecdc4 90deg,
+    #4f86f7 135deg,
+    #ff6b6b 180deg
+  );
+  
+
+  animation: spin 3s linear infinite;
+  
+
+  box-shadow: 0 0 40px rgba(255, 107, 107, 0.7);
+}
+
+
+.eternal-spiral::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70%; 
+  height: 70%;
+  border-radius: 50%;
+  background-color: #1a1a2e;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

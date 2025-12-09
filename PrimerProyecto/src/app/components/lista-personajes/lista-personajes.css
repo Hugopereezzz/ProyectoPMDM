@@ -1,0 +1,57 @@
+.lista {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* Centrar las tarjetas en el contenedor */
+  
+  /* Contenedor principal: Ocupa el 95% del ancho de la pantalla */
+  width: 95vw; 
+  /* Centrar el contenedor de la lista en la página */
+  margin: 3vh auto; 
+  /* Añadimos un poco de padding usando vh/vw */
+  padding: 1vh 1vw;
+}
+
+/* Aplicamos reglas de responsividad a las tarjetas */
+app-tarjeta-personajes {
+    /* Por defecto, 3 tarjetas por fila (para pantallas medianas/grandes) */
+    width: 30%;
+    /* Aseguramos que el componente se comporte como un bloque para que el ancho funcione */
+    display: block; 
+    /* Margen entre tarjetas usando vh/vw */
+    margin: 1.5vh 1vw;
+    /* CORRECCIÓN: max-width en porcentaje (30% del .lista) */
+    max-width: 30%; 
+}
+
+/* 💻 Media Query: 4 tarjetas por fila en pantallas muy grandes (> 1200px) */
+@media (min-width: 1200px) {
+    app-tarjeta-personajes {
+        /* Reducimos el ancho para que quepan 4 tarjetas en una fila */
+        width: 22%; 
+        margin: 1.5vh 1.5vw;
+        /* CORRECCIÓN: max-width en porcentaje (22% del .lista) */
+        max-width: 22%; 
+    }
+}
+
+/* 📱 Media Query: 2 tarjetas por fila en tabletas (hasta 800px) */
+@media (max-width: 800px) {
+    app-tarjeta-personajes {
+        /* Aumentamos el ancho para que quepan solo 2 tarjetas por fila */
+        width: 45%; 
+        margin: 2vh 1.5vw;
+        /* CORRECCIÓN: max-width en porcentaje (45% del .lista) */
+        max-width: 45%;
+    }
+}
+
+/* 📱 Media Query: 1 tarjeta por fila en móviles (hasta 500px) */
+@media (max-width: 500px) {
+    app-tarjeta-personajes {
+        /* Ocupamos casi todo el ancho para una columna única */
+        width: 90%; 
+        margin: 2vh auto; /* Centramos la tarjeta individualmente */
+        /* CORRECCIÓN: max-width en porcentaje (90% del .lista) */
+        max-width: 10%; 
+    }
+}

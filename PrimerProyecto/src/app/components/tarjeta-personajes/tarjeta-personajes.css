@@ -1,0 +1,53 @@
+.ficha {
+    /* width: 100% permite que ocupe todo el espacio asignado por el contenedor padre (30%, 45%, 90% de la pantalla) */
+    width: 100%;
+    margin: 0; 
+    
+    /* Borde y padding escalan con el viewport */
+    border: 1vw solid black;
+    padding: 1.5vh 1vw; 
+    text-align: center;
+}
+
+.imagen {
+    /* La imagen escala automáticamente al 100% del ancho responsivo de la tarjeta */
+    width: 100%; 
+    border-radius: 8px;
+}
+
+.estrella {
+    /* 1. Responsividad: font-size en vw. Subimos el valor a 3vw para que el cambio sea MÁS visible */
+    font-size: 3vw; 
+    color: gold;
+    margin-right: 0.5vw;
+    
+    /* 2. CLAVE: Agregamos !important para FORZAR la aplicación del tamaño, 
+       anulando cualquier estilo que lo esté sobrescribiendo. */
+    font-size: 3vw !important;
+}
+
+/* --- Estilos de Raza (Fondo de color y Texto Responsivo) --- */
+
+.raza-humano   { background-color: #F5D7B5;} /* Usamos background-color para ser explícitos */
+.raza-elfo     { background-color: blue; } 
+.raza-enano    { background-color: yellow; }
+.raza-ogro     { background-color: #304230; }
+.raza-troll    { background-color: #CCFFE6; }
+
+.raza-humano, .raza-elfo, .raza-enano, .raza-ogro, .raza-troll, .raza-default {
+    /* Padding y texto responsivos */
+    padding: 1.5vh 1vw; 
+    border-radius: 15%;
+    font-size: 1.2vw;
+}
+
+/* --- AJUSTES FINOS DE TIPOGRAFÍA PARA MÓVIL --- */
+@media (max-width: 500px) {
+    .estrella {
+        /* Subimos el valor a 6vw para que sea IMPOSIBLE de ignorar en móvil */
+        font-size: 6vw !important; 
+    }
+    .raza-humano, .raza-elfo, .raza-enano, .raza-ogro, .raza-troll, .raza-default {
+        font-size: 3vw;
+    }
+}
